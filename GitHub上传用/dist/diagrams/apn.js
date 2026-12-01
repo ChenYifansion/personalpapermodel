@@ -1,0 +1,33 @@
+window.reviewArchitecture = {
+  name: "APN",
+  description: "时间感知补丁聚合 TAPA 对各变量独立学习软窗口，并对原始观测做加权汇总。通道查询压缩历史，浅层 MLP 结合未来时刻输出预测。",
+  source: "据 Liu 等（AAAI 2026）论文图 2 与 §3.3–3.5 重绘",
+  height: 372,
+  nodes: [
+    { id: "history", x: 24, y: 25, w: 188, h: 55, lines: ["不规则历史观测", "各通道独立处理"], kind: "input", stages: ["windows", "weights"] },
+    { id: "windows", x: 266, y: 25, w: 188, h: 55, lines: ["自适应时间边界", "参考位置 + 偏移与窗宽"], kind: "process", stages: ["windows"] },
+    { id: "observed-time", x: 508, y: 25, w: 188, h: 55, lines: ["增强原始观测", "原始值拼接时间编码"], kind: "aux", stages: ["weights"] },
+    { id: "weight", x: 266, y: 116, w: 188, h: 55, lines: ["双 Sigmoid 软窗", "逐观测计算权重"], kind: "process", stages: ["weights"] },
+    { id: "patch", x: 508, y: 116, w: 188, h: 55, lines: ["加权聚合与投影", "固定数量的补丁"], kind: "process", stages: ["patches"] },
+    { id: "future-time", x: 24, y: 207, w: 188, h: 55, lines: ["未来查询时刻", "时间编码"], kind: "input", stages: ["forecast"] },
+    { id: "decoder", x: 266, y: 207, w: 188, h: 55, lines: ["两层 MLP 解码", "历史摘要与时间编码"], kind: "process", stages: ["forecast"] },
+    { id: "context", x: 508, y: 207, w: 188, h: 55, lines: ["通道查询聚合", "位置编码、加权、归一化"], kind: "process", stages: ["context"] },
+    { id: "output", x: 266, y: 298, w: 188, h: 55, lines: ["每个查询的预测值", "训练使用查询点 MSE"], kind: "output", stages: ["forecast"] },
+  ],
+  paths: [
+    { d: "M 212 52.5 H 266" },
+    { d: "M 118 25 V 12 H 602 V 25", kind: "aux" },
+    { d: "M 118 80 V 143.5 H 266" },
+    { d: "M 360 80 V 116" },
+    { d: "M 602 80 V 116" },
+    { d: "M 454 143.5 H 508" },
+    { d: "M 602 171 V 207" },
+    { d: "M 508 234.5 H 454" },
+    { d: "M 212 234.5 H 266" },
+    { d: "M 360 262 V 298" },
+  ],
+  labels: [
+    { x: 133, y: 133, text: "观测时刻", anchor: "start" },
+    { x: 360, y: 193, text: "TAPA 输出固定长度的补丁序列", anchor: "middle" },
+  ],
+};

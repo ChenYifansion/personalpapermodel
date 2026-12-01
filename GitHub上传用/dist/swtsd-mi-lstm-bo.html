@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>SWTSD-MI-LSTM-BO · personalpapermodel</title>
+  <link rel="stylesheet" href="./site.css">
+  <script defer src="./vendor/katex.min.js"></script>
+  <script defer src="./models/swtsd-mi-lstm-bo.js"></script>
+  <script defer src="./review.js"></script>
+  <script defer src="./diagrams/swtsd-mi-lstm-bo.js"></script>
+  <script defer src="./architecture.js"></script>
+  <script defer src="./model-navigation.js"></script>
+</head>
+<body>
+<header class="review-header">
+  <div class="review-header__inner">
+    <div class="review-brand">personalpapermodel</div>
+    <nav class="model-nav" aria-label="选择研究模型">
+      <a href="./index.html">t-PatchGNN</a>
+      <a href="./iftt.html">IFTT</a>
+      <a href="./vortex.html">VORTEX</a>
+      <a href="./exprecast.html">exPreCast</a>
+      <a href="./swtsd-mi-lstm-bo.html" aria-current="page">SWTSD-MI-LSTM-BO</a>
+      <a href="./frequency-informed.html">Frequency-Informed Learning</a>
+      <a href="./cross-unet.html">Cross-Unet</a>
+      <a href="./quite.html">QuITE</a>
+      <a href="./apn.html">APN</a>
+      <a href="./timemosaic.html">TimeMosaic</a>
+    </nav>
+  </div>
+</header>
+<main class="compact-demo" aria-label="SWTSD-MI-LSTM-BO 前向计算演示">
+  <label class="stage-label" for="model-step">
+    前向计算步骤
+    <select class="stage-select" id="model-step"></select>
+  </label>
+  <section aria-live="polite" aria-atomic="true">
+    <div class="result-table" id="result-table"></div>
+    <p class="step-metrics" id="step-metrics"></p>
+    <p class="step-summary" id="step-summary"></p>
+    <div class="forward-formulas">
+      <hr>
+      <h2>原文公式</h2>
+      <p class="equation-reference" id="formula-reference"></p>
+      <div id="equations"></div>
+    </div>
+  </section>
+  <noscript><p>启用 JavaScript 后可查看计算表和公式。</p></noscript>
+  <figure class="architecture" aria-labelledby="architecture-heading" hidden>
+    <h2 id="architecture-heading">模型结构</h2>
+    <div class="architecture-scroll" role="region" aria-label="模型结构图" tabindex="0"></div>
+    <figcaption></figcaption>
+    <p class="architecture-status sr-only" role="status"></p>
+  </figure>
+</main>
+</body>
+</html>
